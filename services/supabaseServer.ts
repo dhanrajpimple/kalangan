@@ -1,13 +1,10 @@
 /**
- * Server-side Supabase service for Server Components.
- * Uses fetch() with next.revalidate for ISR caching.
- * Never import this in 'use client' files.
+ * Server-side Supabase reads for Server Components, cached for an hour.
+ * Never import this in 'use client' files (types are fine).
  */
-
-const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-const SUPABASE_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
-
-const REVALIDATE_SECONDS = 3600; // 1 hour cache
+const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const SUPABASE_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+const REVALIDATE_SECONDS = 3600;
 
 export interface Category {
     id: string;
@@ -27,75 +24,34 @@ export interface Product {
     show_price?: boolean;
     created_at?: string;
     updated_at?: string;
+    /** Only set on products kept in code. */
+    image_alt?: string;
+    image_position?: string;
+    image_fit?: 'cover' | 'contain';
 }
 
-async function fetchRpc<T>(rpcName: string, body: Record<string, unknown> = {}): Promise<T> {
+/** Throws when Supabase is configured but unreachable, so callers can tell "empty" from "failed". */
+async function fetchRpc<T>(rpcName: string, body: Record<string, unknown> = {}): Promise<T[]> {
     if (!SUPABASE_URL || !SUPABASE_KEY) {
-        console.error('Supabase configuration is missing. Check NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY.');
-        return [] as unknown as T;
+        console.warn(`Supabase env vars are not set; ${rpcName} returns no rows.`);
+        return [];
     }
-
     const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${rpcName}`, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
-            'apikey': SUPABASE_KEY,
-            'Authorization': `Bearer ${SUPABASE_KEY}`,
+            apikey: SUPABASE_KEY,
+            Authorization: `Bearer ${SUPABASE_KEY}`,
         },
         body: JSON.stringify(body),
         next: { revalidate: REVALIDATE_SECONDS },
     });
-
-    if (!response.ok) {
-        console.error(`RPC ${rpcName} failed: ${response.status} ${response.statusText}`);
-        return [] as unknown as T;
-    }
-
-    return response.json();
+    if (!response.ok) throw new Error(`RPC ${rpcName} failed: ${response.status}`);
+    const rows: unknown = await response.json();
+    return Array.isArray(rows) ? (rows as T[]) : [];
 }
 
-export async function getCategories(): Promise<Category[]> {
-    try {
-        return await fetchRpc<Category[]>('get_categories');
-    } catch (error) {
-        console.error('Failed to fetch categories:', error);
-        return [];
-    }
-}
+export const fetchCategories = () => fetchRpc<Category>('get_categories');
 
-export async function getProductsByCategory(
-    categoryId: string | null = null,
-    bestsellerOnly: boolean = false
-): Promise<Product[]> {
-    try {
-        return await fetchRpc<Product[]>('get_products_by_category', {
-            cat_id: categoryId,
-            bestseller_only: bestsellerOnly,
-        });
-    } catch (error) {
-        console.error('Failed to fetch products:', error);
-        return [];
-    }
-}
-
-export async function getAllProducts(): Promise<Product[]> {
-    try {
-        return await fetchRpc<Product[]>('get_products_by_category', {
-            cat_id: null,
-            bestseller_only: false,
-        });
-    } catch (error) {
-        console.error('Failed to fetch all products:', error);
-        return [];
-    }
-}
-
-export async function getProductById(productId: string): Promise<Product | null> {
-    try {
-        const allProducts = await getAllProducts();
-        return allProducts.find(p => p.id === productId) ?? null;
-    } catch (error) {
-        console.error('Failed to fetch product by ID:', error);
-        return null;
-    }
-}
+export const fetchProducts = () =>
+    fetchRpc<Product>('get_products_by_category', { cat_id: null, bestseller_only: false });

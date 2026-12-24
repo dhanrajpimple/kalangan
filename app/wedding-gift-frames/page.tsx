@@ -1,4 +1,10 @@
-import CategoryLanding, { categoryMetadata } from '@/components/CategoryLanding';
-import { categoryPages } from '@/config/categoryPages';
-export const metadata = categoryMetadata(categoryPages.wedding);
-export default function Page() { return <CategoryLanding category={categoryPages.wedding} />; }
+import CategoryView, { categoryMetadata } from '@/components/CategoryView';
+import { getCategoryPage } from '@/config/categoryPages';
+
+const page = getCategoryPage('wedding-gift-frames');
+
+export const metadata = categoryMetadata(page);
+
+export default function Page() {
+    return <CategoryView page={page} />;
+}

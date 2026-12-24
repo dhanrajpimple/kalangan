@@ -1,4 +1,10 @@
-import CategoryLanding, { categoryMetadata } from '@/components/CategoryLanding';
-import { categoryPages } from '@/config/categoryPages';
-export const metadata = categoryMetadata(categoryPages.nameplates);
-export default function Page() { return <CategoryLanding category={categoryPages.nameplates} />; }
+import CategoryView, { categoryMetadata } from '@/components/CategoryView';
+import { getCategoryPage } from '@/config/categoryPages';
+
+const page = getCategoryPage('customized-nameplates');
+
+export const metadata = categoryMetadata(page);
+
+export default function Page() {
+    return <CategoryView page={page} />;
+}
