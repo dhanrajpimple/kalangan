@@ -46,9 +46,9 @@ const organization = {
         {
             '@type': 'LocalBusiness', '@id': `${SITE_CONFIG.url}/#business`, name: SITE_CONFIG.name,
             alternateName: [SITE_CONFIG.shortName, SITE_CONFIG.marathiName], url: SITE_CONFIG.url,
-            description: 'Handmade customized nameplates, photo frames, wedding frames, karwali badges and fridge magnets, made in Mumbai and delivered across India.',
+            description: 'Handmade customized nameplates, photo frames, wedding frames and fridge magnets, made in Mumbai and delivered across India.',
             image: absoluteUrl(SITE_CONFIG.ogImage), logo: absoluteUrl('/android-chrome-512x512.png'),
-            telephone: SITE_CONFIG.phone, email: SITE_CONFIG.email, priceRange: '₹50 - ₹2999',
+            telephone: SITE_CONFIG.phone, email: SITE_CONFIG.email,
             address: {
                 '@type': 'PostalAddress', addressLocality: SITE_CONFIG.address.city, addressRegion: SITE_CONFIG.address.state,
                 postalCode: SITE_CONFIG.address.postalCode, addressCountry: SITE_CONFIG.address.country,

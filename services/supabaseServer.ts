@@ -16,12 +16,10 @@ export interface Product {
     name: string;
     image_url: string;
     description: string;
-    price: number;
     in_stock: boolean;
     category_id: string;
     best_seller: boolean;
     show_description?: boolean;
-    show_price?: boolean;
     created_at?: string;
     updated_at?: string;
     /** Only set on products kept in code. */
@@ -53,5 +51,15 @@ async function fetchRpc<T>(rpcName: string, body: Record<string, unknown> = {}):
 
 export const fetchCategories = () => fetchRpc<Category>('get_categories');
 
-export const fetchProducts = () =>
-    fetchRpc<Product>('get_products_by_category', { cat_id: null, bestseller_only: false });
+type ProductRow = Product & { price?: number; show_price?: boolean };
+
+/** The site does not show prices, so drop them here: nothing past this point, browser included, receives them. */
+export async function fetchProducts(): Promise<Product[]> {
+    const rows = await fetchRpc<ProductRow>('get_products_by_category', { cat_id: null, bestseller_only: false });
+    return rows.map(row => {
+        const product = { ...row };
+        delete product.price;
+        delete product.show_price;
+        return product;
+    });
+}

@@ -57,7 +57,7 @@ export default async function CategoryView({ page }: { page: CategoryPage }) {
                     <h1 className="text-[clamp(2.1rem,1.4rem+3.2vw,3.75rem)]">{page.heading}</h1>
                     <p className="mt-5 max-w-prose text-lg">{page.intro}</p>
                     <div className="mt-7 flex flex-wrap gap-3">
-                        {products.length > 0 && <a href="#products" className="btn btn-kumkum">See designs and prices</a>}
+                        {products.length > 0 && <a href="#products" className="btn btn-kumkum">See designs</a>}
                         <WhatsAppLink context={`category_${page.slug}`} message={`Hi Kalangan, I would like to ask about ${page.name}.`}>Ask on WhatsApp</WhatsAppLink>
                     </div>
                 </div>

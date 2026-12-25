@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from 'react';
 
 /** The customer's order list. Kept in localStorage so it survives moving between pages. */
-export type OrderItem = { id: string; title: string; price: number | null; url: string; qty: number };
+export type OrderItem = { id: string; title: string; url: string; qty: number };
 
 const KEY = 'kalangan-order';
 const EMPTY: OrderItem[] = [];

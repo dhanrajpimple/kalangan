@@ -23,10 +23,5 @@ export function descriptionLines(product: Product): string[] {
         .filter(Boolean);
 }
 
-export const visiblePrice = (product: Product): number | null =>
-    product.show_price !== false && product.price > 0 ? product.price : null;
-
-export const formatPrice = (price: number) => `₹${price.toLocaleString('en-IN')}`;
-
 export const productAlt = (product: Product) =>
     product.image_alt ?? `${productTitle(product)}, handmade by Kalangan`;

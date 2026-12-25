@@ -11,12 +11,18 @@ const nextConfig: NextConfig = {
     },
     // Old menu links looked like /products?category=<id>. Send them to the category's own page.
     async redirects() {
-        return categoryPages.map(page => ({
-            source: '/products',
-            has: [{ type: 'query' as const, key: 'category', value: page.categoryId }],
-            destination: `/${page.slug}`,
-            permanent: true,
-        }));
+        return [
+            ...categoryPages.map(page => ({
+                source: '/products',
+                has: [{ type: 'query' as const, key: 'category', value: page.categoryId }],
+                destination: `/${page.slug}`,
+                permanent: true,
+            })),
+            // Discontinued pages: keep old links and search results from ending in a 404.
+            { source: '/wedding-badges', destination: '/products', permanent: true },
+            { source: '/products/:slug(.*--static-batches-\\d+)', destination: '/products', permanent: true },
+            { source: '/guides/karwali-badge-names-in-marathi', destination: '/guides', permanent: true },
+        ];
     },
     async headers() {
         return [{

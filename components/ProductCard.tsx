@@ -2,19 +2,17 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { Product } from '@/services/supabaseServer';
 import { generateSlug } from '@/lib/slugUtils';
-import { formatPrice, productAlt, productTitle, visiblePrice } from '@/lib/product';
+import { productAlt, productTitle } from '@/lib/product';
 import { absoluteUrl } from '@/config/seo';
 import OrderButton from './OrderButton';
 
 export const orderItem = (product: Product) => ({
     id: product.id,
     title: productTitle(product),
-    price: visiblePrice(product),
     url: absoluteUrl(`/products/${generateSlug(product.name, product.id)}`),
 });
 
 export default function ProductCard({ product, eager = false, heading: Heading = 'h3' }: { product: Product; eager?: boolean; heading?: 'h2' | 'h3' }) {
-    const price = visiblePrice(product);
     // Database photos vary in shape, so show them whole on the mount instead of cropping names off.
     const contain = (product.image_fit ?? (product.image_url?.startsWith('http') ? 'contain' : 'cover')) === 'contain';
 
@@ -42,7 +40,6 @@ export default function ProductCard({ product, eager = false, heading: Heading =
                             index % 2 ? <span key={index} className="whitespace-nowrap">{part}</span> : part)}
                     </Link>
                 </Heading>
-                {price !== null && <p className="tag">{formatPrice(price)}</p>}
                 <div className="relative z-10 mt-auto pt-1">
                     <OrderButton item={orderItem(product)} inStock={product.in_stock} />
                 </div>

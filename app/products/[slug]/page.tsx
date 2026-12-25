@@ -12,7 +12,7 @@ import { SITE_CONFIG, absoluteUrl } from '@/config/seo';
 import { getAllProducts, getCategories, getProductById, pageForCategory } from '@/services/catalog';
 import type { Product } from '@/services/supabaseServer';
 import { pageMetadata } from '@/lib/metadata';
-import { descriptionLines, formatPrice, productAlt, productSize, productTitle, visiblePrice } from '@/lib/product';
+import { descriptionLines, productAlt, productSize, productTitle } from '@/lib/product';
 import { generateSlug, parseSlugId } from '@/lib/slugUtils';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -22,8 +22,7 @@ export async function generateStaticParams() {
 }
 
 function summary(product: Product): string {
-    const price = visiblePrice(product);
-    const text = `${productTitle(product)}${price === null ? '' : `, ${formatPrice(price)}`}. Handmade in Mumbai by Kalangan. ${descriptionLines(product).slice(0, 1).join('')}`.trim();
+    const text = `${productTitle(product)}. Handmade in Mumbai by Kalangan. ${descriptionLines(product).slice(0, 1).join('')}`.trim();
     const full = `${text.replace(/[.!]*$/, '.')} Delivered across India.`;
     return full.length <= 160 ? full : `${full.slice(0, 157).replace(/\s+\S*$/, '')}…`;
 }
@@ -59,7 +58,6 @@ export default async function ProductPage({ params }: Props) {
 
     const path = `/products/${canonicalSlug}`;
     const title = productTitle(product);
-    const price = visiblePrice(product);
     const size = productSize(product);
     const lines = descriptionLines(product);
     const facts: [string, string][] = [
@@ -78,14 +76,6 @@ export default async function ProductPage({ params }: Props) {
                 brand: { '@type': 'Brand', name: SITE_CONFIG.name },
                 ...(category && { category: category.name }),
                 ...(size && { size }),
-                ...(price !== null && {
-                    offers: {
-                        '@type': 'Offer', url: absoluteUrl(path), price, priceCurrency: 'INR',
-                        availability: `https://schema.org/${product.in_stock ? 'InStock' : 'OutOfStock'}`,
-                        itemCondition: 'https://schema.org/NewCondition',
-                        seller: { '@id': `${SITE_CONFIG.url}/#business` },
-                    },
-                }),
             }} />
             <Breadcrumbs items={[
                 category ? { name: category.name, path: `/${category.slug}` } : { name: 'All products', path: '/products' },
@@ -101,7 +91,6 @@ export default async function ProductPage({ params }: Props) {
 
                 <div className="self-center">
                     <h1 className="text-[clamp(2rem,1.4rem+2.6vw,3.25rem)]">{title}</h1>
-                    {price !== null && <p className="tag mt-5 text-2xl">{formatPrice(price)}</p>}
                     {lines.length > 0 && <div className="mt-6 space-y-2 text-lg">{lines.map(line => <p key={line}>{line}</p>)}</div>}
 
                     <dl className="mt-6">
@@ -115,7 +104,7 @@ export default async function ProductPage({ params }: Props) {
 
                     <div className="mt-6 flex flex-wrap items-center gap-3">
                         <OrderButton item={orderItem(product)} inStock={product.in_stock} large />
-                        <WhatsAppLink context="product_page" message={`Hi Kalangan, I am interested in:\n\n${title}${price === null ? '' : `\nPrice: ${formatPrice(price)}`}\n${absoluteUrl(path)}\n\nPlease tell me about customization and delivery.`}>
+                        <WhatsAppLink context="product_page" message={`Hi Kalangan, I am interested in:\n\n${title}\n${absoluteUrl(path)}\n\nPlease tell me about customization and delivery.`}>
                             Ask on WhatsApp
                         </WhatsAppLink>
                     </div>

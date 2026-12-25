@@ -23,33 +23,6 @@ const mr = (label: string, note: string) => ({ label, note, lang: 'mr' as const 
 
 export const guides: Guide[] = [
     {
-        slug: 'karwali-badge-names-in-marathi',
-        title: 'Karwali Badge Names in Marathi: 18 Ideas',
-        heading: 'Karwali badge names in Marathi for the whole family',
-        description: 'Marathi wording for karwali badges (करवली बॅच): मानाची करवली, वरमाई, नवरीचा भाऊ and more, for the bride’s and groom’s families. Copy the ones you need.',
-        intro: 'The karwali is the sister or companion of the bride or groom at a Marathi wedding. Families now order badges for everyone with a role, not only the karwali. Here is wording you can copy, sorted by who will wear it.',
-        image: '/products/karwali-wedding-badges.webp',
-        imageAlt: 'Marathi wedding badges that read Mavshichi Karwali, Varmai, Navaricha Bhau and Manachi Karwali',
-        published: '2026-12-24',
-        categories: ['wedding-badges'],
-        sections: [
-            { heading: 'For the karwali', rows: [
-                mr('मानाची करवली', 'The karwali of honour'), mr('नवरीची करवली', 'The bride’s karwali'), mr('नवरदेवाची करवली', 'The groom’s karwali'),
-                mr('मावशीची करवली', 'The maternal aunt’s karwali'), mr('आत्याची करवली', 'The paternal aunt’s karwali'),
-                mr('निसर्गाची करवली', 'With a name: put the bride’s or groom’s name first'),
-            ] },
-            { heading: 'For the bride’s family', rows: [
-                mr('नवरीची आई', 'Mother of the bride'), mr('नवरीचे बाबा', 'Father of the bride'), mr('नवरीची बहीण', 'Sister of the bride'),
-                mr('नवरीचा भाऊ', 'Brother of the bride'), mr('नवरीचा मामा', 'Maternal uncle of the bride'), mr('नवरीची मावशी', 'Maternal aunt of the bride'),
-            ] },
-            { heading: 'For the groom’s family', rows: [
-                mr('वरमाई', 'Mother of the groom'), mr('नवरदेवाचे बाबा', 'Father of the groom'), mr('नवरदेवाची बहीण', 'Sister of the groom'),
-                mr('नवरदेवाचा भाऊ', 'Brother of the groom'), mr('नवरदेवाचा मामा', 'Maternal uncle of the groom'), mr('नवरदेवाची आत्या', 'Paternal aunt of the groom'),
-            ] },
-            { heading: 'Before you send the list', text: 'Write each badge on its own line in Marathi and count how many you need. Ask one elder to check the spelling, especially names. Shorter wording is easier to read, so two or three words work best. Custom orders usually take 7 to 10 days, so send the list at least two weeks before the wedding.' },
-        ],
-    },
-    {
         slug: 'marathi-name-plate-ideas-for-home',
         title: 'Marathi Name Plate Ideas for Home',
         heading: 'What to write on a Marathi name plate',
@@ -80,21 +53,20 @@ export const guides: Guide[] = [
     },
     {
         slug: 'return-gifts-for-haldi-kunku-and-housewarming',
-        title: 'Handmade Return Gifts Under ₹250',
+        title: 'Handmade Return Gift Ideas',
         heading: 'Handmade return gifts for haldi-kunku, housewarming and weddings',
-        description: 'Return gift ideas from ₹50 to ₹250 for haldi-kunku, griha pravesh, barse and weddings, with how many to order and when to order them.',
-        intro: 'A good return gift is small, easy to carry home and useful or meaningful afterwards. These are the pieces we make for ₹250 or less, with the occasions they suit.',
+        description: 'Handmade return gift ideas for haldi-kunku, griha pravesh, barse and weddings, with how many to order and when to order them.',
+        intro: 'A good return gift is small, easy to carry home and useful or meaningful afterwards. These are the small pieces we make, with the occasions they suit.',
         image: '/products/swami-samarth-table-top-frame.webp',
         imageAlt: 'Red Shree Swami Samarth table top frame on a small easel, suitable as a return gift',
         published: '2026-12-24',
         categories: ['table-top-frames', 'customized-magnets'],
         sections: [
-            { heading: 'Ideas by price', text: 'Prices are for one piece in December 2026. Ask us for a price on larger quantities.', rows: [
-                { label: 'Fridge magnets, ₹50', note: 'City names in the style of a railway station sign. Good for a farewell, or for guests from your home town.' },
-                { label: 'Marathi badges, ₹80', note: 'For close family at a wedding, palkhi or other function.' },
-                { label: 'Swami Samarth table top frame, ₹175', note: 'For a puja, housewarming or haldi-kunku.' },
-                { label: 'Vitthal Mauli table top frame, ₹250', note: 'For Ashadhi Ekadashi, a puja or griha pravesh.' },
-                { label: 'Mini 4 × 4 inch photo frame, ₹250', note: 'With a photo of the child or couple, for grandparents and close family.' },
+            { heading: 'Gift ideas', text: 'Send us the design and quantity on WhatsApp and we will tell you the price.', rows: [
+                { label: 'Fridge magnets', note: 'City names in the style of a railway station sign. Good for a farewell, or for guests from your home town.' },
+                { label: 'Swami Samarth table top frame', note: 'For a puja, housewarming or haldi-kunku.' },
+                { label: 'Vitthal Mauli table top frame', note: 'For Ashadhi Ekadashi, a puja or griha pravesh.' },
+                { label: 'Mini 4 × 4 inch photo frame', note: 'With a photo of the child or couple, for grandparents and close family.' },
             ] },
             { heading: 'How many to order', text: 'Count families instead of guests for a housewarming, and count each woman invited for haldi-kunku. Then add about one extra for every ten, for people who come unannounced.' },
             { heading: 'When to order', text: 'Custom orders usually take 7 to 10 days. For larger quantities, message us as soon as the date is fixed so we can confirm the time. Orders increase before Makar Sankranti, Diwali and the wedding season.' },

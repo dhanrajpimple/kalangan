@@ -7,7 +7,7 @@ import { pageMetadata } from '@/lib/metadata';
 
 export const metadata = pageMetadata({
     title: 'Contact Us to Order Custom Gifts',
-    description: 'Message Kalangan Handmade on WhatsApp at +91 98332 91030 to order customized frames, nameplates and wedding badges. Monday to Saturday, 9 am to 9 pm.',
+    description: 'Message Kalangan Handmade on WhatsApp at +91 98332 91030 to order customized frames, nameplates and wedding gifts. Monday to Saturday, 9 am to 9 pm.',
     path: '/contact',
 });
 

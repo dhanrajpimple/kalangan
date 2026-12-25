@@ -8,14 +8,14 @@ import { generateSlug } from '@/lib/slugUtils';
 import { productTitle } from '@/lib/product';
 
 export const metadata = pageMetadata({
-    title: 'Handmade Gifts & Frames with Prices',
-    description: 'See every handmade product with its price: nameplates, pop-up photo frames, wedding frames, badges, magnets and table top frames. Delivered across India.',
+    title: 'Handmade Gifts & Customized Frames',
+    description: 'See every handmade product we make: nameplates, pop-up photo frames, wedding frames, magnets and table top frames. Delivered across India.',
     path: '/products',
 });
 
 export default async function ProductsPage() {
     const [products, rows] = await Promise.all([getAllProducts(), getCategories()]);
-    // Use the site's own names, so a database label like "Batches" reads "Karwali Badges".
+    // Use the site's own names, so a database label matches the menu and category pages.
     const categories = rows.map(row => ({ id: row.id, category_name: pageForCategory(row)?.name ?? row.category_name }));
 
     return (

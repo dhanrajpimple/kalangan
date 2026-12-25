@@ -18,7 +18,7 @@ const TITLE = 'Kalangan Handmade | Customized Frames, Nameplates & Gifts';
 export const metadata = {
     ...pageMetadata({
         title: TITLE,
-        description: 'कलांगण makes customized nameplates, photo frames, wedding frames, karwali badges and fridge magnets by hand in Mumbai. Order on WhatsApp, delivered across India.',
+        description: 'कलांगण makes customized nameplates, photo frames, wedding frames and fridge magnets by hand in Mumbai. Order on WhatsApp, delivered across India.',
         path: '/',
     }),
     title: { absolute: TITLE },
@@ -49,7 +49,7 @@ export default async function Home() {
                 <div className="wrap relative grid items-center gap-12 py-14 md:grid-cols-2 md:py-20">
                     <div>
                         <h1 className="text-[clamp(2.4rem,1.6rem+3vw,4rem)] leading-[1.1]">Customized frames and gifts, handmade in Mumbai</h1>
-                        <p className="mt-6 max-w-md text-xl text-white/90">Nameplates in Marathi, pop-up photo frames, wedding frames and karwali badges, made with your names, photos and dates.</p>
+                        <p className="mt-6 max-w-md text-xl text-white/90">Nameplates in Marathi, pop-up photo frames, wedding frames and fridge magnets, made with your names, photos and dates.</p>
                         <div className="mt-8 flex flex-wrap gap-3">
                             <Link href="/products" className="btn bg-zari text-ink hover:bg-[#f0bd5e]">See all products</Link>
                             <WhatsAppLink context="home_hero">Order on WhatsApp</WhatsAppLink>
@@ -60,7 +60,7 @@ export default async function Home() {
                             <Image src="/products/paithani-marathi-nameplate.webp" alt="Marathi nameplate for the Pawar family with a Paithani border, in a black frame" width={1200} height={1207} sizes="(max-width: 768px) 75vw, 440px" preload className="h-auto w-full" />
                         </div>
                         <div className="print col-span-2 col-start-1 -mt-16 rotate-3 md:-mt-20">
-                            <Image src="/products/palkhi-badges.webp" alt="Marathi badge with gold lettering, a peacock feather and a pearl chain" width={600} height={400} sizes="(max-width: 768px) 38vw, 220px" loading="eager" className="aspect-[3/2] w-full object-cover object-top" />
+                            <Image src="/products/marathi-wedding-frame.webp" alt="Wedding frame with the couple’s names in Marathi, their photo, wedding date and pearl strings" width={600} height={400} sizes="(max-width: 768px) 38vw, 220px" loading="eager" className="aspect-[3/2] w-full object-cover" style={{ objectPosition: '50% 30%' }} />
                         </div>
                         <div className="print col-span-2 col-start-4 row-start-2 -mt-28 rotate-2 md:-mt-36">
                             <Image src="/products/city-name-fridge-magnets.webp" alt="Fridge magnets with Marathi city names in railway station sign style" width={600} height={750} sizes="(max-width: 768px) 38vw, 220px" loading="eager" className="aspect-[4/5] w-full object-cover" style={{ objectPosition: '50% 30%' }} />
