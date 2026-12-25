@@ -10,6 +10,7 @@ export type NavCategory = { slug: string; name: string };
 
 const links = [
     { href: '/products', label: 'All products' },
+    { href: '/bulk-orders', label: 'Bulk orders' },
     { href: '/about', label: 'Our story' },
     { href: '/contact', label: 'Contact' },
 ];
@@ -54,7 +55,7 @@ export default function Navbar({ categories }: { categories: NavCategory[] }) {
                             aria-expanded={open === 'categories'}
                             aria-controls="category-menu"
                             onClick={() => setOpen(open === 'categories' ? null : 'categories')}
-                            className="flex items-center gap-1 px-4 py-2.5 hover:text-kumkum"
+                            className="flex items-center gap-1 whitespace-nowrap px-2 py-2.5 lg:px-4 hover:text-kumkum"
                         >
                             Shop by type
                             <ChevronDown size={18} aria-hidden="true" className={open === 'categories' ? 'rotate-180' : ''} />
@@ -70,7 +71,7 @@ export default function Navbar({ categories }: { categories: NavCategory[] }) {
                         </ul>
                     </div>
                     {links.map(({ href, label }) => (
-                        <Link key={href} href={href} onClick={close} aria-current={current(href)} className="px-4 py-2.5 hover:text-kumkum aria-[current=page]:text-kumkum">
+                        <Link key={href} href={href} onClick={close} aria-current={current(href)} className="whitespace-nowrap px-2 py-2.5 hover:text-kumkum lg:px-4 aria-[current=page]:text-kumkum">
                             {label}
                         </Link>
                     ))}

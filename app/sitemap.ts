@@ -10,6 +10,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     return [
         { url: absoluteUrl('/') },
         { url: absoluteUrl('/products') },
+        { url: absoluteUrl('/bulk-orders') },
         ...categoryPages.map(page => ({ url: absoluteUrl(`/${page.slug}`), images: [absoluteUrl(page.image)] })),
         ...products.map(product => {
             const modified = product.updated_at ?? product.created_at;

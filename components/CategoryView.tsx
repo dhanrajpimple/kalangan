@@ -86,6 +86,7 @@ export default async function CategoryView({ page }: { page: CategoryPage }) {
                     ))}
                 </div>
                 <p className="mt-10"><strong>People order these for:</strong> {page.occasions.join(', ')}.</p>
+                <p className="mt-3"><strong>Need many pieces?</strong> <Link href="/bulk-orders" className="link">Bulk orders and return gifts</Link></p>
                 {related.map(guide => (
                     <p key={guide.slug} className="mt-3"><strong>Guide:</strong> <Link href={`/guides/${guide.slug}`} className="link">{guide.heading}</Link></p>
                 ))}

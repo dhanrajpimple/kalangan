@@ -19,7 +19,7 @@ const kalam = Kalam({ weight: '400', subsets: ['latin'], variable: '--font-kalam
 export const metadata: Metadata = {
     metadataBase: new URL(SITE_CONFIG.url),
     applicationName: SITE_CONFIG.name,
-    title: { default: 'Kalangan Handmade | Customized Frames, Nameplates & Gifts', template: '%s | Kalangan Handmade' },
+    title: { default: 'Handmade Gifts, Frames & Nameplates | Kalangan Handmade', template: '%s | Kalangan Handmade' },
     verification: { google: 'VaXszaSOtruwDwMIseI5V-nBAqQeA7f7RFbrIv3so30' },
     authors: [{ name: SITE_CONFIG.name }],
     manifest: '/site.webmanifest',

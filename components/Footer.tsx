@@ -26,6 +26,7 @@ export default function Footer() {
                     <h2 id="footer-shop" className="text-xl text-zari">Shop</h2>
                     <ul className="mt-2">
                         <li><Link href="/products" className="block py-1.5 hover:underline">All products</Link></li>
+                        <li><Link href="/bulk-orders" className="block py-1.5 hover:underline">Bulk orders</Link></li>
                         {categoryPages.map(({ slug, name }) => (
                             <li key={slug}><Link href={`/${slug}`} className="block py-1.5 hover:underline">{name}</Link></li>
                         ))}

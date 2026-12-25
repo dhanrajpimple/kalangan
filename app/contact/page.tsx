@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import Faqs from '@/components/Faqs';
 import JsonLd from '@/components/JsonLd';
@@ -46,7 +47,10 @@ export default function Contact() {
                 </dl>
             </div>
             <section className="grid gap-8 pt-20 md:grid-cols-[1fr_2fr]">
-                <h2 className="h2">Quick answers</h2>
+                <div>
+                    <h2 className="h2">Quick answers</h2>
+                    <p className="mt-3 text-soft">Ordering many pieces? See <Link href="/bulk-orders" className="link">bulk orders</Link>.</p>
+                </div>
                 <Faqs faqs={faqs} />
             </section>
         </div>

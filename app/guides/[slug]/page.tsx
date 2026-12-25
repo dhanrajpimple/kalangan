@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import CategoryCard from '@/components/CategoryCard';
@@ -75,6 +76,7 @@ export default async function GuidePage({ params }: Props) {
                     {guide.categories.map(slug => <CategoryCard key={slug} page={getCategoryPage(slug)} />)}
                 </ProductGrid>
                 <WhatsAppLink context={`guide_${guide.slug}`} className="btn btn-leaf mt-8">Send us your wording on WhatsApp</WhatsAppLink>
+                <p className="mt-4">Ordering for many guests? See <Link href="/bulk-orders" className="link">bulk orders</Link>.</p>
             </section>
         </article>
     );
