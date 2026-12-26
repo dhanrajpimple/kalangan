@@ -1,6 +1,15 @@
 import type { Product } from '@/services/supabaseServer';
 
-const SIZE = /size\s*[-:]?\s*(\d+(?:\.\d+)?)(?:\s*(?:by|x|×)\s*(\d+(?:\.\d+)?))?\s*inch(?:es)?/i;
+const SIZE = /size\s*[-:]?\s*(\d+(?:\.\d+)?)(?:\s*(?:by?|x|×)\s*(\d+(?:\.\d+)?))?\s*inch(?:es)?/i;
+
+/** Matches a name that is nothing but a size, such as "Size 4 inch" or "8 by 12 inch". */
+export const SIZE_ONLY_NAME = /^(?:size\s*[-:]?\s*)?(\d+(?:\.\d+)?(?:\s*(?:by?|x|×)\s*\d+(?:\.\d+)?)?\s*inch(?:es)?)$/i;
+
+const rupees = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', minimumFractionDigits: 0, maximumFractionDigits: 2 });
+export const formatPrice = (amount: number) => rupees.format(amount);
+
+export const hasPrice = (price: number | null | undefined): price is number => typeof price === 'number' && price > 0;
+export const priceLabel = (price: number | null | undefined) => (hasPrice(price) ? formatPrice(price) : 'Price on request');
 
 export function productSize(product: Pick<Product, 'description'>): string | null {
     const match = product.description?.match(SIZE);
@@ -20,7 +29,7 @@ export function descriptionLines(product: Product): string[] {
     return product.description
         .split(/\r?\n/)
         .map(line => line.replace(SIZE, '').replace(/✅/g, '').trim())
-        .filter(Boolean);
+        .filter((line, index, lines) => line && lines.findIndex(other => other.toLowerCase() === line.toLowerCase()) === index);
 }
 
 export const productAlt = (product: Product) =>

@@ -19,6 +19,8 @@ export interface Product {
     in_stock: boolean;
     category_id: string;
     best_seller: boolean;
+    /** In rupees. Missing or 0 means the price is given on request. */
+    price?: number | null;
     show_description?: boolean;
     created_at?: string;
     updated_at?: string;
@@ -29,37 +31,26 @@ export interface Product {
 }
 
 /** Throws when Supabase is configured but unreachable, so callers can tell "empty" from "failed". */
-async function fetchRpc<T>(rpcName: string, body: Record<string, unknown> = {}): Promise<T[]> {
+async function fetchRows<T>(path: string): Promise<T[]> {
     if (!SUPABASE_URL || !SUPABASE_KEY) {
-        console.warn(`Supabase env vars are not set; ${rpcName} returns no rows.`);
+        console.warn(`Supabase env vars are not set; ${path.split('?')[0]} returns no rows.`);
         return [];
     }
-    const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${rpcName}`, {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            apikey: SUPABASE_KEY,
-            Authorization: `Bearer ${SUPABASE_KEY}`,
-        },
-        body: JSON.stringify(body),
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+        headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` },
         next: { revalidate: REVALIDATE_SECONDS },
     });
-    if (!response.ok) throw new Error(`RPC ${rpcName} failed: ${response.status}`);
+    if (!response.ok) throw new Error(`Supabase ${path.split('?')[0]} failed: ${response.status}`);
     const rows: unknown = await response.json();
     return Array.isArray(rows) ? (rows as T[]) : [];
 }
 
-export const fetchCategories = () => fetchRpc<Category>('get_categories');
+export const fetchCategories = () => fetchRows<Category>('kalangan_categories?select=id,category_name&order=category_name');
 
-type ProductRow = Product & { price?: number; show_price?: boolean };
+/** A product as stored: the owner can leave the description or category empty. */
+export type ProductRow = Omit<Product, 'description' | 'category_id'> & { description: string | null; category_id: string | null };
 
-/** The site does not show prices, so drop them here: nothing past this point, browser included, receives them. */
-export async function fetchProducts(): Promise<Product[]> {
-    const rows = await fetchRpc<ProductRow>('get_products_by_category', { cat_id: null, bestseller_only: false });
-    return rows.map(row => {
-        const product = { ...row };
-        delete product.price;
-        delete product.show_price;
-        return product;
-    });
-}
+/** Reads the table, not the get_products_by_category RPC: that one returns only best sellers. */
+export const fetchProducts = () => fetchRows<ProductRow>(
+    'kalangan_products?select=id,name,description,show_description,image_url,best_seller,price,in_stock,category_id,created_at&order=best_seller.desc,created_at.desc',
+);

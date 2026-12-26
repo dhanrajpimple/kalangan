@@ -6,6 +6,8 @@ export type CategoryPage = {
     matchTerms: string[];
     /** Short name for menus and cards. */
     name: string;
+    /** One product of this type, for database rows named only by size. */
+    itemName: string;
     /** One line under the name on category cards. */
     blurb: string;
     /** Page <title>, without the brand suffix. */
@@ -32,6 +34,7 @@ export const categoryPages: CategoryPage[] = [
         categoryId: 'e16ae4b4-0740-42db-8467-a6bbbbaa2931',
         matchTerms: ['nameplate', 'name plate'],
         name: 'Nameplates',
+        itemName: 'Nameplate',
         blurb: 'Marathi and English door nameplates',
         title: 'Marathi Name Plates for Home, Paithani Design',
         heading: 'Marathi name plates for your home',
@@ -47,7 +50,7 @@ export const categoryPages: CategoryPage[] = [
         occasions: ['Griha pravesh', 'Housewarming', 'Wedding gift', 'New flat', 'Anniversary', 'Diwali'],
         faqs: [
             ['Can I get a nameplate in Marathi?', 'Yes. Most of our nameplates are in Marathi, and English is available too. Send the exact spelling on WhatsApp.'],
-            ['What sizes do nameplates come in?', 'The sizes in our collection are 10 × 7 inch and 9 × 11 inch. Ask us on WhatsApp if you need a different size.'],
+            ['What sizes do nameplates come in?', 'The nameplates in our collection run from 5 × 8 inch to 12 × 18 inch, and each one shows its size and price. Ask us on WhatsApp if you need a different size.'],
             ['Can I change the colour and design?', 'Yes, colour and design can be customized. We confirm the final design and price with you before making it.'],
             DELIVERY_FAQ('nameplates'),
         ],
@@ -57,6 +60,7 @@ export const categoryPages: CategoryPage[] = [
         categoryId: 'f0987d80-7727-4b2f-8518-bf75188689f3',
         matchTerms: ['pop up', 'photo frame', 'custom frame', 'customized frame'],
         name: 'Pop-Up Photo Frames',
+        itemName: 'Pop-Up Photo Frame',
         blurb: 'Your photos, with one raised in front',
         title: 'Customized Pop-Up Photo Frames Online',
         heading: 'Customized pop-up photo frames',
@@ -83,6 +87,7 @@ export const categoryPages: CategoryPage[] = [
         categoryId: 'de8b50bb-3d9b-41ab-a341-d88064dea232',
         matchTerms: ['wedding'],
         name: 'Wedding Frames',
+        itemName: 'Wedding Frame',
         blurb: 'Names, date and photo of the couple',
         title: 'Customized Wedding Frames for Couples',
         heading: 'Customized wedding frames',
@@ -98,7 +103,7 @@ export const categoryPages: CategoryPage[] = [
         occasions: ['Wedding', 'Engagement', 'Anniversary', 'Reception', 'Kelvan', 'First Diwali'],
         faqs: [
             ['Can you add the couple’s names and wedding date?', 'Yes. Send the names, date and photo on WhatsApp, with the exact Marathi or English spelling.'],
-            ['What size is the wedding frame?', 'The wedding frame in our collection is 8 × 12 inch. Ask us if you need another size.'],
+            ['What size are the wedding frames?', 'The wedding frames in our collection run from 8 × 12 inch to 12 × 18 inch. Ask us if you need another size.'],
             ['How early should I order for a wedding?', 'Custom orders usually take 7 to 10 days, so order at least two weeks before the function. Tell us the date and we will confirm if we can make it.'],
             DELIVERY_FAQ('wedding frames'),
         ],
@@ -108,10 +113,11 @@ export const categoryPages: CategoryPage[] = [
         categoryId: '98c4217c-dba9-4737-81df-8af08d7b8871',
         matchTerms: ['table top', 'tabletop'],
         name: 'Table Top Frames',
+        itemName: 'Table Top Frame',
         blurb: 'Vitthal Mauli and Swami Samarth',
         title: 'Vitthal & Swami Samarth Table Top Frames',
         heading: 'Devotional table top frames',
-        description: 'Handmade 4 inch Vitthal Mauli and Shree Swami Samarth table top frames on a small easel. For your desk, devghar or as a return gift.',
+        description: 'Handmade Vitthal Mauli and Shree Swami Samarth table top frames on a small easel. For your desk, devghar or as a return gift.',
         intro: 'Small devotional pieces displayed on an easel. They fit on a work desk, a shelf or near the devghar, and they are an easy size to give as a gift.',
         image: '/products/vitthal-mauli-table-top-frame.webp',
         imageAlt: 'Round orange Vitthal Mauli table top frame on a wooden easel',
@@ -123,7 +129,7 @@ export const categoryPages: CategoryPage[] = [
         ],
         occasions: ['Ashadhi Ekadashi', 'Housewarming', 'Puja return gift', 'Haldi-kunku', 'Office desk', 'Diwali'],
         faqs: [
-            ['How big are the table top frames?', 'The current designs are 4 inches.'],
+            ['How big are the table top frames?', 'Most designs are 4 inches, and some are 6 inches. The size is shown with each design.'],
             ['Can I order them as return gifts?', 'Yes. Send us the design, quantity and date on WhatsApp and we will confirm the price.'],
             ['Can you make another design?', 'Customization is available. Tell us what you would like and we will let you know if we can make it.'],
             DELIVERY_FAQ('table top frames'),
@@ -134,6 +140,7 @@ export const categoryPages: CategoryPage[] = [
         categoryId: '05338b97-f137-42d6-88d5-43e78214642d',
         matchTerms: ['saraswati', 'shlok'],
         name: 'Saraswati & Shlok Frames',
+        itemName: 'Saraswati Frame',
         blurb: 'Prayers in Marathi lettering for your wall',
         title: 'Saraswati & Shlok Wall Frames, Set of 3',
         heading: 'Saraswati and shlok wall frames',
@@ -151,7 +158,7 @@ export const categoryPages: CategoryPage[] = [
         faqs: [
             ['What is included in the set?', 'Three frames, each with a different shlok. The size is 12 × 18 inch.'],
             ['Can I change the colours?', 'Customization is available. Send a photo of your wall on WhatsApp and we can discuss the colours.'],
-            ['Can I order a single frame?', 'Ask us on WhatsApp. We will confirm if the design you want can be made on its own, and the price.'],
+            ['Can I order a single frame?', 'Yes. Single Saraswati frames run from 4 × 4 inch to 12 × 18 inch, with the price shown on each. For another design from the set, ask us on WhatsApp.'],
             DELIVERY_FAQ('shlok frames'),
         ],
     },
@@ -160,6 +167,7 @@ export const categoryPages: CategoryPage[] = [
         categoryId: 'f42f2304-89d3-4c78-964f-71bc779532ae',
         matchTerms: ['magnet'],
         name: 'Fridge Magnets',
+        itemName: 'Fridge Magnet',
         blurb: 'Your city as a railway station sign',
         title: 'Mumbai Local Station Fridge Magnets, Marathi',
         heading: 'Mumbai local station fridge magnets in Marathi',

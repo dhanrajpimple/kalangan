@@ -12,7 +12,7 @@ import { SITE_CONFIG, absoluteUrl } from '@/config/seo';
 import { getAllProducts, getCategories, getProductById, pageForCategory } from '@/services/catalog';
 import type { Product } from '@/services/supabaseServer';
 import { pageMetadata } from '@/lib/metadata';
-import { descriptionLines, productAlt, productSize, productTitle } from '@/lib/product';
+import { descriptionLines, hasPrice, priceLabel, productAlt, productSize, productTitle } from '@/lib/product';
 import { generateSlug, parseSlugId } from '@/lib/slugUtils';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -76,6 +76,12 @@ export default async function ProductPage({ params }: Props) {
                 brand: { '@type': 'Brand', name: SITE_CONFIG.name },
                 ...(category && { category: category.name }),
                 ...(size && { size }),
+                ...(hasPrice(product.price) && {
+                    offers: {
+                        '@type': 'Offer', url: absoluteUrl(path), price: product.price, priceCurrency: 'INR',
+                        availability: `https://schema.org/${product.in_stock ? 'InStock' : 'OutOfStock'}`,
+                    },
+                }),
             }} />
             <Breadcrumbs items={[
                 category ? { name: category.name, path: `/${category.slug}` } : { name: 'All products', path: '/products' },
@@ -91,6 +97,7 @@ export default async function ProductPage({ params }: Props) {
 
                 <div className="self-center">
                     <h1 className="text-[clamp(2rem,1.4rem+2.6vw,3.25rem)]">{title}</h1>
+                    <p className={`mt-4 ${hasPrice(product.price) ? 'text-3xl font-bold text-kumkum' : 'text-xl text-soft'}`}>{priceLabel(product.price)}</p>
                     {lines.length > 0 && <div className="mt-6 space-y-2 text-lg">{lines.map(line => <p key={line}>{line}</p>)}</div>}
 
                     <dl className="mt-6">

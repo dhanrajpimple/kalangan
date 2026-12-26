@@ -4,6 +4,7 @@ import { useRef, useState, type FormEvent } from 'react';
 import { X } from 'lucide-react';
 import { clearOrder, useOrder } from '@/lib/orderStore';
 import { whatsappUrl } from '@/config/seo';
+import { formatPrice, priceLabel } from '@/lib/product';
 import { trackEvent } from '@/lib/analytics';
 import { QuantityStepper } from './OrderButton';
 import WhatsAppIcon from './WhatsAppIcon';
@@ -18,6 +19,9 @@ export default function OrderPanel() {
     const [sentUrl, setSentUrl] = useState<string | null>(null);
 
     const count = items.reduce((sum, item) => sum + item.qty, 0);
+    const total = items.reduce((sum, item) => sum + (item.price ?? 0) * item.qty, 0);
+    const unpriced = items.some(item => item.price === undefined);
+    const totalText = `${formatPrice(total)}${unpriced ? ' + items priced on request' : ''}`;
     const missing = { name: !form.name.trim(), address: !form.address.trim() };
 
     const openDialog = () => {
@@ -35,10 +39,11 @@ export default function OrderPanel() {
             event.currentTarget.querySelector<HTMLElement>(missing.name ? '#order-name' : '#order-address')?.focus();
             return;
         }
-        const lines = items.map(item => `• ${item.title} × ${item.qty}\n  ${item.url}`);
+        const lines = items.map(item => `• ${item.title} × ${item.qty} (${item.price === undefined ? priceLabel(item.price) : `${formatPrice(item.price)} each`})\n  ${item.url}`);
         const message = [
             'Hi Kalangan, I would like to order:',
             lines.join('\n'),
+            total > 0 && `Total before delivery: ${totalText}`,
             `Name: ${form.name.trim()}\nAddress: ${form.address.trim()}`,
             form.notes.trim() && `Customization: ${form.notes.trim()}`,
         ].filter(Boolean).join('\n\n');
@@ -93,11 +98,17 @@ export default function OrderPanel() {
                             <ul className="mt-3">
                                 {items.map(({ qty, ...item }) => (
                                     <li key={item.id} className="stitch-top flex items-center justify-between gap-3 py-3">
-                                        <span className="font-bold leading-snug">{item.title}</span>
+                                        <span className="leading-snug">
+                                            <span className="block font-bold">{item.title}</span>
+                                            <span className="text-soft">{priceLabel(item.price)}</span>
+                                        </span>
                                         <QuantityStepper item={item} qty={qty} />
                                     </li>
                                 ))}
                             </ul>
+                            {total > 0 && (
+                                <p className="stitch-top mb-3 flex justify-between gap-3 py-3 font-bold"><span>Total before delivery</span><span className="text-right">{totalText}</span></p>
+                            )}
                             <div className="space-y-4">
                                 <div>
                                     <label htmlFor="order-name" className="font-bold">Your name</label>

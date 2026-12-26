@@ -1,5 +1,6 @@
 import { staticProducts } from '@/config/staticProducts';
 import { categoryPages, type CategoryPage } from '@/config/categoryPages';
+import { SIZE_ONLY_NAME } from '@/lib/product';
 import { fetchCategories, fetchProducts, type Category, type Product } from './supabaseServer';
 
 const normalize = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -13,10 +14,30 @@ export function pageForCategory(category: Category): CategoryPage | undefined {
     );
 }
 
+/**
+ * Database products, ready to show. Rows without a category are drafts and stay hidden.
+ * Rows named only by size ("8 by 12 inch") get their category's name, with the size moved to the description.
+ */
+async function getDatabaseProducts(): Promise<Product[]> {
+    const [rows, categories] = await Promise.all([fetchProducts(), getCategories()]);
+    return rows.flatMap(row => {
+        if (!row.category_id) return [];
+        const product: Product = { ...row, category_id: row.category_id, name: row.name.trim(), description: row.description ?? '' };
+        const size = product.name.match(SIZE_ONLY_NAME)?.[1];
+        const category = categories.find(({ id }) => id === product.category_id);
+        if (!size || !category) return [product];
+        return [{
+            ...product,
+            name: pageForCategory(category)?.itemName ?? category.category_name,
+            description: `Size - ${size}\n${product.description}`,
+        }];
+    });
+}
+
 /** All products. If Supabase is down, the products kept in code still show. */
 export async function getAllProducts(): Promise<Product[]> {
     try {
-        return [...(await fetchProducts()), ...staticProducts];
+        return [...(await getDatabaseProducts()), ...staticProducts];
     } catch (error) {
         console.error('Could not load products from Supabase:', error);
         return staticProducts;
@@ -46,5 +67,5 @@ export async function getProductsForPage(page: CategoryPage): Promise<Product[]>
 export async function getProductById(id: string): Promise<Product | null> {
     const local = staticProducts.find(product => product.id === id);
     if (local) return local;
-    return (await fetchProducts()).find(product => product.id === id) ?? null;
+    return (await getDatabaseProducts()).find(product => product.id === id) ?? null;
 }

@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from 'react';
 
 /** The customer's order list. Kept in localStorage so it survives moving between pages. */
-export type OrderItem = { id: string; title: string; url: string; qty: number };
+export type OrderItem = { id: string; title: string; url: string; qty: number; /** Missing when the price is given on request. */ price?: number };
 
 const KEY = 'kalangan-order';
 const EMPTY: OrderItem[] = [];
@@ -12,7 +12,8 @@ const listeners = new Set<() => void>();
 
 const isItem = (value: unknown): value is OrderItem => {
     const v = value as OrderItem;
-    return !!v && typeof v.id === 'string' && typeof v.title === 'string' && typeof v.url === 'string' && Number.isInteger(v.qty) && v.qty > 0;
+    return !!v && typeof v.id === 'string' && typeof v.title === 'string' && typeof v.url === 'string' && Number.isInteger(v.qty) && v.qty > 0
+        && (v.price === undefined || typeof v.price === 'number');
 };
 
 function read(): OrderItem[] {
@@ -58,7 +59,7 @@ export function setQuantity(item: Omit<OrderItem, 'qty'>, qty: number) {
     const current = read();
     if (qty <= 0) return write(current.filter(i => i.id !== item.id));
     const exists = current.some(i => i.id === item.id);
-    write(exists ? current.map(i => (i.id === item.id ? { ...i, qty } : i)) : [...current, { ...item, qty }]);
+    write(exists ? current.map(i => (i.id === item.id ? { ...i, ...item, qty } : i)) : [...current, { ...item, qty }]);
 }
 
 export const clearOrder = () => write([]);

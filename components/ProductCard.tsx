@@ -2,13 +2,14 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { Product } from '@/services/supabaseServer';
 import { generateSlug } from '@/lib/slugUtils';
-import { productAlt, productTitle } from '@/lib/product';
+import { hasPrice, priceLabel, productAlt, productTitle } from '@/lib/product';
 import { absoluteUrl } from '@/config/seo';
 import OrderButton from './OrderButton';
 
 export const orderItem = (product: Product) => ({
     id: product.id,
     title: productTitle(product),
+    price: hasPrice(product.price) ? product.price : undefined,
     url: absoluteUrl(`/products/${generateSlug(product.name, product.id)}`),
 });
 
@@ -40,6 +41,7 @@ export default function ProductCard({ product, eager = false, heading: Heading =
                             index % 2 ? <span key={index} className="whitespace-nowrap">{part}</span> : part)}
                     </Link>
                 </Heading>
+                <p className={hasPrice(product.price) ? 'text-lg font-bold text-kumkum' : 'text-soft'}>{priceLabel(product.price)}</p>
                 <div className="relative z-10 mt-auto pt-1">
                     <OrderButton item={orderItem(product)} inStock={product.in_stock} />
                 </div>
