@@ -2,12 +2,23 @@ import type { Product } from '@/services/supabaseServer';
 
 const POP_UP = 'f0987d80-7727-4b2f-8518-bf75188689f3';
 const SARASWATI = '05338b97-f137-42d6-88d5-43e78214642d';
+const WEDDING = 'de8b50bb-3d9b-41ab-a341-d88064dea232';
 const TABLE_TOP = '98c4217c-dba9-4737-81df-8af08d7b8871';
 
 const base = { show_description: true, best_seller: true, in_stock: true } as const;
 
-/** Products kept in code; everything else comes from Supabase. IDs are part of live URLs: do not change them. */
+/** Products kept in code; everything else comes from Supabase. A product here replaces the Supabase row with the same ID. IDs are part of live URLs: do not change them. */
 export const staticProducts: Product[] = [
+    {
+        ...base, id: '4b7b40ff-19a0-40fd-b357-1837fe4b8d22', name: 'Wedding Frame', price: 1200, best_seller: false, category_id: WEDDING,
+        description: 'Size - 12 by 18 inch',
+        image_url: 'https://gjhpjfawvjlxhtpwniki.supabase.co/storage/v1/object/public/kalangan/products/1798303731899-345355097.webp',
+    },
+    {
+        ...base, id: '63f53cc6-8757-4b4d-ab51-c84e18d6341b', name: 'Wedding Frame', price: 1200, best_seller: false, category_id: WEDDING,
+        description: 'Size - 12 by 18 inch',
+        image_url: 'https://gjhpjfawvjlxhtpwniki.supabase.co/storage/v1/object/public/kalangan/products/1798303855604-991108881.webp',
+    },
     {
         ...base, id: 'static-pop-up-frame-1', name: 'Black Pop-Up Photo Frame', price: 550, category_id: POP_UP,
         description: 'Size - 8 by 8 inch\nA collage of your photos with one cut-out picture raised in front\nCustomization Available',

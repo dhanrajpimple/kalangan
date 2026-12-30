@@ -37,7 +37,8 @@ async function getDatabaseProducts(): Promise<Product[]> {
 /** All products. If Supabase is down, the products kept in code still show. */
 export async function getAllProducts(): Promise<Product[]> {
     try {
-        return [...(await getDatabaseProducts()), ...staticProducts];
+        const localIds = new Set(staticProducts.map(({ id }) => id));
+        return [...(await getDatabaseProducts()).filter(({ id }) => !localIds.has(id)), ...staticProducts];
     } catch (error) {
         console.error('Could not load products from Supabase:', error);
         return staticProducts;
